@@ -413,7 +413,7 @@ footer{padding-block:72px 44px;margin-top:clamp(80px,10vw,140px);border-top:1px 
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#method">Method</a>
       <a href="#scripts">Scripts</a>
-      <a href="#lab">In the lab</a>
+      <a href="#lab">New releases</a>
       <a href="#markets">Markets</a>
       <a href="#access">Membership</a>
       <a href="#notes">Lab Notes</a>
@@ -427,7 +427,7 @@ footer{padding-block:72px 44px;margin-top:clamp(80px,10vw,140px);border-top:1px 
     </div>
   </div>
   <div class="mnav" id="mnav">
-    <a href="#method">Method</a><a href="#scripts">Scripts</a><a href="#lab">In the lab</a><a href="#markets">Markets</a><a href="#access">Membership</a><a href="#notes">Lab Notes</a><a href="#faq">FAQ</a>
+    <a href="#method">Method</a><a href="#scripts">Scripts</a><a href="#lab">New releases</a><a href="#markets">Markets</a><a href="#access">Membership</a><a href="#notes">Lab Notes</a><a href="#faq">FAQ</a>
   </div>
 </header>
 
@@ -528,8 +528,8 @@ footer{padding-block:72px 44px;margin-top:clamp(80px,10vw,140px);border-top:1px 
   <section class="sec" id="lab" style="padding-top:0" hidden>
     <div class="wrap">
       <div class="sec-head">
-        <div class="stack"><span class="kicker">In the lab</span><h2 class="h2">Built, running, not yet published.</h2></div>
-        <p class="lede">These tools are running on our charts now and are moving through compile, replay and description checks before release. Each one is included with iQPro when it ships.</p>
+        <div class="stack"><span class="kicker">New for members</span><h2 class="h2">The newest iQPro builds.</h2></div>
+        <p class="lede">New tools and upgrades from the iQPro desk. Every one is included with membership, alongside the full library.</p>
       </div>
       <div class="scripts" id="labGrid"></div>
     </div>
@@ -715,10 +715,10 @@ window.IQ_SITE = {
   gumroadOverlay: true, newsletter: '', alpha: null
 };
 window.LAB_NOTES = [];
-/* IN THE LAB — tools that run but are not published yet. One entry per tool.
-     stage: 'next'   = publishing soon (gold badge)
-            'update' = update to a published script (set "updates" to that script's id)
-            'lab'    = in testing
+/* NEW RELEASES — member tools not yet in the public library list. One entry per tool.
+     stage: 'next'   = "New release" (gold badge)
+            'update' = "Upgrade" to a library script (set "updates" to that script's id)
+            'lab'    = "Early access"
      When a tool is published: remove it here and add it to the #iqdata catalog with its TradingView URL.
      image: a cropped chart in img/tools/ (one tool on the chart, Public mode, no hit-rate or ledger stats).
             Leave it '' to show a name card instead. */
@@ -729,7 +729,7 @@ window.IQ_LAB = [
     image: 'img/tools/fdxm-engine.jpg' },
   { name: 'iQPro iQMaps', version: 'v4.0', stage: 'update', updates: 'c6EwvhnT', lens: 'structure',
     tagline: 'Fractal Doubling Maps',
-    line: 'Named fractal doubling levels, chart-native higher-timeframe candles, a delivery ledger and multi-feed confluence. Ships as an update, so current members keep access with nothing to do.',
+    line: 'Named fractal doubling levels, chart-native higher-timeframe candles, a delivery ledger and multi-feed confluence. Current members get it as part of their access.',
     image: 'img/tools/iqmaps-v4.jpg' },
   { name: 'iQPro FDxM Master', version: 'v1.0', stage: 'lab', lens: 'structure',
     tagline: 'Fractal Doubling Model · Master Suite',
@@ -1085,7 +1085,7 @@ function cardHTML(s, i){
     </div></article>`;
 }
 const LAB = Array.isArray(window.IQ_LAB) ? window.IQ_LAB.filter(t => t && t.name) : [];
-const STAGE = { next: ['next', 'Publishing soon'], update: ['upd', 'Update in testing'], lab: ['lab', 'In the lab'] };
+const STAGE = { next: ['next', 'New release'], update: ['upd', 'Upgrade'], lab: ['lab', 'Early access'] };
 const STAGE_ORDER = { next: 0, update: 1, lab: 2 };
 function labCardHTML(t, i){
   const st = STAGE[t.stage] || STAGE.lab;
@@ -1098,7 +1098,7 @@ function labCardHTML(t, i){
     <div class="body">
       <div class="meta"><span class="lens">${esc(LENSES[t.lens] || '')}</span>${t.version ? `<span>${esc(t.version)}</span>` : ''}</div>
       <h3>${esc(t.name)}</h3>${t.tagline ? `<p class="lab-ship">${esc(t.tagline)}</p>` : ''}<p>${esc(t.line)}</p>
-      <div class="foot"><span class="lab-ship">${pub ? 'Free for current members' : 'Included with iQPro'}</span>
+      <div class="foot"><span class="lab-ship">${pub ? 'Included for current members' : 'Included with iQPro'}</span>
         <span class="acts">${pub ? `<button class="btn btn-glass btn-sm" data-open="${esc(pub.id)}">Current version</button>` : `<a class="btn btn-glass btn-sm" href="#access">Membership</a>`}</span></div>
     </div></article>`;
 }
