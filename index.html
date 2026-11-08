@@ -711,7 +711,7 @@ window.IQ_SITE = {
     premiumQuarter: 'https://buy.stripe.com/dRm9ATehP4Yjf4TerB4c806',   // iQPro Premium · $66 / 3 months
     legendaryYear:  'https://buy.stripe.com/6oUcN5b5DaiD7Crbfp4c805'    // iQPro Legendary · $432 / year
   },
-  portal: '',
+  portal: 'https://billing.stripe.com/p/login/5kQ4gz8Xv62n9Kz83d4c800',
   gumroadOverlay: true, newsletter: '', alpha: null
 };
 window.LAB_NOTES = [];
@@ -1366,7 +1366,7 @@ $$('[data-checkout]').forEach(a => {
 });
 $$('[data-portal]').forEach(a => {
   const ok = typeof SITE.portal === 'string' && /^https:\/\//.test(SITE.portal);
-  if (ok) a.href = SITE.portal;
+  if (ok) { a.href = SITE.portal; a.target = window.top === window.self ? '_self' : '_blank'; a.rel = 'noopener'; }
   a.hidden = !ok;
 });
 
