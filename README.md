@@ -17,7 +17,7 @@ The real domain is added later under **Custom domains**, once the marketmakeriq.
 ## Stripe setup
 
 1. **Products.** In the Stripe Dashboard → **Product catalog**, create:
-   - **iQPro Premium**, with two recurring prices: $99 / year and $33 / month.
+   - **iQPro Premium**, with two recurring prices: $33 / month and $66 every 3 months.
    - **iQPro Legendary**, with one recurring price: $432 / year.
 2. **Payment Links.** Create one Payment Link per price. On each one:
    - **Add custom field:** Text, label `TradingView username`, required.
@@ -30,9 +30,9 @@ The real domain is added later under **Custom domains**, once the marketmakeriq.
 
    ```js
    checkout: {
-     premiumYear:   'https://buy.stripe.com/...',
-     premiumMonth:  'https://buy.stripe.com/...',
-     legendaryYear: 'https://buy.stripe.com/...'
+     premiumMonth:   'https://buy.stripe.com/...',
+     premiumQuarter: 'https://buy.stripe.com/...',
+     legendaryYear:  'https://buy.stripe.com/...'
    },
    portal: 'https://billing.stripe.com/p/login/...',
    ```

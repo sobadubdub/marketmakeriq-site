@@ -567,10 +567,10 @@ footer{padding-block:72px 44px;margin-top:clamp(80px,10vw,140px);border-top:1px 
           <div class="btns"><button class="btn btn-glass" data-goto-acc="Protected">Show the free scripts</button></div>
         </article>
         <article class="plan pro spot rv" style="--d:100ms">
-          <div class="plan-h"><h3>iQPro Premium</h3><span class="acc inv inline">Annual pass</span></div>
+          <div class="plan-h"><h3>iQPro Premium</h3><span class="acc inv inline">Full access</span></div>
           <p class="who">The Sovereign Foundation pass: every iQPro tool and the full community.</p>
-          <div class="amt"><b style="color:var(--gold-hi)">$99</b><span>/year</span></div>
-          <p class="billnote">Or $33/month, cancel anytime.</p>
+          <div class="amt"><b style="color:var(--gold-hi)">$33</b><span>/month</span></div>
+          <p class="billnote">Or $66 every 3 months, a third off. Cancel anytime.</p>
           <p class="seats">33 seats per cycle</p>
           <ul class="feats">
             <li><span><b>Full spectrum access:</b> instant unlock of every iQPro tool and indicator.</span></li>
@@ -583,8 +583,8 @@ footer{padding-block:72px 44px;margin-top:clamp(80px,10vw,140px);border-top:1px 
           </ul>
           <div class="votes" aria-label="Glass Box voting power for Premium seats"><div><span>Cycle 1</span><b>2 votes</b></div><div><span>Cycle 2</span><b>1 vote</b></div><div><span>Later</span><b>0</b></div></div>
           <div class="btns">
-            <a class="btn btn-gold mag" data-checkout="premiumYear" href="https://marketmakeriq.gumroad.com/l/IQPRO" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener noreferrer">Join for $99/year</a>
-            <a class="btn btn-glass" data-checkout="premiumMonth" href="https://www.patreon.com/cw/MarketMakerIQ/home" target="_blank" rel="noopener noreferrer">Pay $33 monthly</a>
+            <a class="btn btn-gold mag" data-checkout="premiumMonth" href="https://www.patreon.com/cw/MarketMakerIQ/home" target="_blank" rel="noopener noreferrer">Join for $33/month</a>
+            <a class="btn btn-glass" data-checkout="premiumQuarter" href="https://marketmakeriq.gumroad.com/l/IQPRO" data-gumroad-overlay-checkout="true" target="_blank" rel="noopener noreferrer">Pay $66 every 3 months</a>
           </div>
         </article>
         <article class="plan spot rv" style="--d:200ms">
@@ -707,9 +707,9 @@ footer{padding-block:72px 44px;margin-top:clamp(80px,10vw,140px);border-top:1px 
    ===================================================================== */
 window.IQ_SITE = {
   checkout: {
-    premiumYear:   '',   // iQPro Premium · $99 / year
-    premiumMonth:  '',   // iQPro Premium · $33 / month
-    legendaryYear: ''    // iQPro Legendary · $432 / year
+    premiumMonth:   'https://buy.stripe.com/3cIdR92z79ez9Kzabl4c804',   // iQPro Premium · $33 / month
+    premiumQuarter: 'https://buy.stripe.com/dRm9ATehP4Yjf4TerB4c806',   // iQPro Premium · $66 / 3 months
+    legendaryYear:  'https://buy.stripe.com/6oUcN5b5DaiD7Crbfp4c805'    // iQPro Legendary · $432 / year
   },
   portal: '',
   gumroadOverlay: true, newsletter: '', alpha: null
@@ -1361,7 +1361,7 @@ const CHECKOUT = SITE.checkout || {};
 $$('[data-checkout]').forEach(a => {
   const u = CHECKOUT[a.dataset.checkout];
   if (typeof u === 'string' && /^https:\/\//.test(u)) {
-    a.href = u; a.target = '_self'; a.removeAttribute('rel'); a.removeAttribute('data-gumroad-overlay-checkout');
+    a.href = u; a.target = window.top === window.self ? '_self' : '_blank'; a.rel = 'noopener'; a.removeAttribute('data-gumroad-overlay-checkout');
   }
 });
 $$('[data-portal]').forEach(a => {
@@ -1415,7 +1415,7 @@ renderNotes();
 const FAQ = [
   ['Where do the iQPro scripts run?', 'On TradingView. Every iQPro tool is published as a TradingView indicator on the MarketMakerlQ profile, so you add it to a chart like any other indicator.'],
   ['What is the difference between invite-only and protected?', 'Protected scripts are closed-source, but anyone can add them to a chart for free. Invite-only scripts need authorization, which is granted to iQPro members.'],
-  ['How do I get access to the invite-only scripts?', 'Join iQPro Premium ($99/year or $33/month) or iQPro Legendary ($432/year) and enter your TradingView username at checkout. Access is granted to that username, usually within a few hours. You will see the scripts under Invite-only scripts in your TradingView indicators list.'],
+  ['How do I get access to the invite-only scripts?', 'Join iQPro Premium ($33/month or $66 every 3 months) or iQPro Legendary ($432/year) and enter your TradingView username at checkout. Access is granted to that username, usually within a few hours. You will see the scripts under Invite-only scripts in your TradingView indicators list.'],
   ['How do I update my card or cancel?', 'Use Manage membership at the bottom of this page, or the link in your receipt email. Cancel anytime; access runs to the end of the period you paid for.'],
   ['What is the Glass Box treasury?', 'Membership capital is tracked in a transparent fund, and members vote on how it is deployed to grow the project. Earlier seats keep more votes: Premium seats in cycle 1 hold 2 permanent votes, Legendary seats in cycle 1 hold 5.'],
   ['Where does the market data on this page come from?', 'Crypto prices come from Coinbase and currency rates from the European Central Bank via Frankfurter. They are shown for information only and may be delayed.'],
