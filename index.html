@@ -223,6 +223,13 @@ img{max-width:100%}
 .acc.inv{color:var(--gold-hi);box-shadow:0 0 0 1px color-mix(in oklab,var(--gold) 55%,transparent) inset}
 .acc.free{color:var(--bid);box-shadow:0 0 0 1px color-mix(in oklab,var(--bid) 55%,transparent) inset}
 .acc.inline{position:static;display:inline-block}
+.acc.next{color:var(--gold-hi);background:rgba(4,5,7,.82);box-shadow:0 0 0 1px var(--gold) inset}
+.acc.lab{color:var(--muted);box-shadow:0 0 0 1px var(--line) inset}
+.acc.upd{color:var(--bid);box-shadow:0 0 0 1px color-mix(in oklab,var(--bid) 55%,transparent) inset}
+.sc.labc .shot{cursor:default}
+.shot.ph{display:grid;place-items:center;background:radial-gradient(120% 90% at 20% 10%,color-mix(in oklab,var(--gold) 16%,transparent),transparent 60%),repeating-linear-gradient(90deg,transparent 0 47px,var(--line-soft) 47px 48px),repeating-linear-gradient(0deg,transparent 0 47px,var(--line-soft) 47px 48px),var(--panel-2)}
+.shot.ph .phn{font:600 clamp(1.4rem,3vw,2rem)/1 var(--font-mono);letter-spacing:.04em;color:color-mix(in oklab,var(--gold) 70%,var(--fg));text-align:center;padding:0 20px}
+.lab-ship{font:500 11.5px var(--font-mono);color:var(--faint)}
 .sc .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
 .meta,.rmeta{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 11px var(--font-mono);color:var(--faint);align-items:center}
 .lens{color:var(--gold);text-transform:uppercase;letter-spacing:.12em}
@@ -406,6 +413,7 @@ footer{padding-block:72px 44px;margin-top:clamp(80px,10vw,140px);border-top:1px 
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#method">Method</a>
       <a href="#scripts">Scripts</a>
+      <a href="#lab">In the lab</a>
       <a href="#markets">Markets</a>
       <a href="#access">Membership</a>
       <a href="#notes">Lab Notes</a>
@@ -419,7 +427,7 @@ footer{padding-block:72px 44px;margin-top:clamp(80px,10vw,140px);border-top:1px 
     </div>
   </div>
   <div class="mnav" id="mnav">
-    <a href="#method">Method</a><a href="#scripts">Scripts</a><a href="#markets">Markets</a><a href="#access">Membership</a><a href="#notes">Lab Notes</a><a href="#faq">FAQ</a>
+    <a href="#method">Method</a><a href="#scripts">Scripts</a><a href="#lab">In the lab</a><a href="#markets">Markets</a><a href="#access">Membership</a><a href="#notes">Lab Notes</a><a href="#faq">FAQ</a>
   </div>
 </header>
 
@@ -514,6 +522,16 @@ footer{padding-block:72px 44px;margin-top:clamp(80px,10vw,140px);border-top:1px 
       </div>
       <p class="shelf-count" id="shelfCount" aria-live="polite"></p>
       <div class="scripts" id="scriptGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="lab" style="padding-top:0" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="stack"><span class="kicker">In the lab</span><h2 class="h2">Built, running, not yet published.</h2></div>
+        <p class="lede">These tools are running on our charts now and are moving through compile, replay and description checks before release. Each one is included with iQPro when it ships.</p>
+      </div>
+      <div class="scripts" id="labGrid"></div>
     </div>
   </section>
 
@@ -697,6 +715,31 @@ window.IQ_SITE = {
   gumroadOverlay: true, newsletter: '', alpha: null
 };
 window.LAB_NOTES = [];
+/* IN THE LAB — tools that run but are not published yet. One entry per tool.
+     stage: 'next'   = publishing soon (gold badge)
+            'update' = update to a published script (set "updates" to that script's id)
+            'lab'    = in testing
+     When a tool is published: remove it here and add it to the #iqdata catalog with its TradingView URL.
+     image: a cropped chart in img/tools/ (one tool on the chart, Public mode, no hit-rate or ledger stats).
+            Leave it '' to show a name card instead. */
+window.IQ_LAB = [
+  { name: 'iQPro FDxM Engine', version: 'v4.5', stage: 'next', lens: 'time',
+    tagline: 'Fractal Doubling Model · Temporal SMR',
+    line: 'The next generation of 369 Sequential SMT: a seven-tier quarterly clock, Sequential SMT across correlated assets and graded Smart Money Reversals, now with the MMXM Curve and the Doubling Ladder.',
+    image: 'img/tools/fdxm-engine.jpg' },
+  { name: 'iQPro iQMaps', version: 'v4.0', stage: 'update', updates: 'c6EwvhnT', lens: 'structure',
+    tagline: 'Fractal Doubling Maps',
+    line: 'Named fractal doubling levels, chart-native higher-timeframe candles, a delivery ledger and multi-feed confluence. Ships as an update, so current members keep access with nothing to do.',
+    image: 'img/tools/iqmaps-v4.jpg' },
+  { name: 'iQPro FDxM Master', version: 'v1.0', stage: 'lab', lens: 'structure',
+    tagline: 'Fractal Doubling Model · Master Suite',
+    line: 'iQMaps, the HTF candle fractal and the FDxM timing clock read one shared set of higher-timeframe candles, turning projections into graded continuation and reversal plans.',
+    image: '' },
+  { name: '[iQ]PRO Supreme Engineering ALGO+ OMEGA', version: 'v2.0.1', stage: 'lab', lens: 'stats',
+    tagline: 'Adaptive forecast · quantile bands · spectral cycle',
+    line: 'An adaptive forecast cone, skew-aware quantile bands and a cycle-isolated oscillator, combined into one confluence score with exhaustion, divergence and squeeze signals.',
+    image: '' }
+];
 </script>
 <script>
 (() => {
@@ -1040,6 +1083,31 @@ function cardHTML(s, i){
       <div class="foot"><span class="st"><span><b>${int(s.views)}</b> views</span><span><b>${int(s.boosts)}</b> boosts</span></span>
         <span class="acts"><button class="btn btn-glass btn-sm" data-open="${esc(s.id)}">Details</button><a class="btn btn-glass btn-sm ext" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">TradingView</a></span></div>
     </div></article>`;
+}
+const LAB = Array.isArray(window.IQ_LAB) ? window.IQ_LAB.filter(t => t && t.name) : [];
+const STAGE = { next: ['next', 'Publishing soon'], update: ['upd', 'Update in testing'], lab: ['lab', 'In the lab'] };
+const STAGE_ORDER = { next: 0, update: 1, lab: 2 };
+function labCardHTML(t, i){
+  const st = STAGE[t.stage] || STAGE.lab;
+  const pub = t.updates ? SCRIPTS.find(s => s.id === t.updates) : null;
+  const img = typeof t.image === 'string' && t.image
+    ? `<img src="${esc(t.image)}" alt="Chart preview of ${esc(t.name)} ${esc(t.version || '')}" width="720" height="425" loading="lazy" decoding="async">`
+    : `<span class="phn" aria-hidden="true">${esc(t.name.replace(/^\[iQ\]PRO\s*|^iQPro\s*/i, ''))}</span>`;
+  return `<article class="sc labc spot rv" style="--d:${(i % 3) * 80}ms">
+    <div class="shot${t.image ? '' : ' ph'}">${img}<span class="acc ${st[0]}">${st[1]}</span></div>
+    <div class="body">
+      <div class="meta"><span class="lens">${esc(LENSES[t.lens] || '')}</span>${t.version ? `<span>${esc(t.version)}</span>` : ''}</div>
+      <h3>${esc(t.name)}</h3>${t.tagline ? `<p class="lab-ship">${esc(t.tagline)}</p>` : ''}<p>${esc(t.line)}</p>
+      <div class="foot"><span class="lab-ship">${pub ? 'Free for current members' : 'Included with iQPro'}</span>
+        <span class="acts">${pub ? `<button class="btn btn-glass btn-sm" data-open="${esc(pub.id)}">Current version</button>` : `<a class="btn btn-glass btn-sm" href="#access">Membership</a>`}</span></div>
+    </div></article>`;
+}
+function renderLab(){
+  const sec = $('#lab'); if (!sec) return;
+  const list = LAB.slice().sort((a, b) => (STAGE_ORDER[a.stage] ?? 9) - (STAGE_ORDER[b.stage] ?? 9));
+  sec.hidden = !list.length;
+  $$('a[href="#lab"]').forEach(a => { a.hidden = !list.length; });
+  $('#labGrid').innerHTML = list.map(labCardHTML).join('');
 }
 function renderShelf(){
   const list = visibleScripts(), grid = $('#scriptGrid');
@@ -1403,7 +1471,7 @@ function frame(now){
 }
 function onResize(){ layoutGallery(); mktDirty = true; if (reduce) drawFilm(0.97, 0); const cv = $('#notesArt'); if (cv) drawNotesArt(cv); }
 let rzT; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(onResize, 120); });
-renderShelf(); observeReveals(document); layoutGallery(); drawMarket();
+renderLab(); renderShelf(); observeReveals(document); layoutGallery(); drawMarket();
 if (reduce) {
   drawFilm(0.97, 0);
   const loopReduced = () => { if (mktDirty) { mktDirty = false; drawMarket(); } requestAnimationFrame(loopReduced); };

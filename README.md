@@ -55,3 +55,29 @@ Next step, planned: a Cloudflare Pages Function at `/api/stripe` that receives S
   Update it from the publish ledger in the iQPro Release Board.
 - **Lab Notes:** `window.LAB_NOTES` in `index.html`.
 - Commit and push to `main`. Cloudflare redeploys in under a minute.
+
+## Tools: published vs in the lab
+
+The site has two tool lists, both inside `index.html`:
+
+| List | Where | What goes in it |
+| --- | --- | --- |
+| Published library | the `#iqdata` JSON block | Scripts that have a TradingView URL |
+| In the lab | `window.IQ_LAB` in the config block | Tools running on your chart but not published yet |
+
+Each lab entry has a `stage`:
+
+- `next`: publishing soon (gold badge)
+- `update`: an update to a published script; set `updates` to that script's id, for example `'c6EwvhnT'` for iQMaps
+- `lab`: still in testing
+
+When a tool is published, delete its `IQ_LAB` entry and add it to `#iqdata` with its TradingView URL. The section hides itself when `IQ_LAB` is empty.
+
+## Screenshot standard (site cards and TradingView publications)
+
+1. One tool on the chart, nothing else. Put the dashboard and the logo in different corners.
+2. Turn on 🔒 Public mode where the tool has it (FDxM Engine, FDxM Master, iQMaps).
+3. Hide forward-test, ledger and hit-rate figures. They read as performance claims.
+4. Use compact labels so price stays readable.
+5. Use the same symbol across tools (BTC, ES or NQ).
+6. Capture the full chart. Cards are cropped to about 16:10 (720×425) and saved to `img/tools/<tool>.jpg` at 1440 px wide.
