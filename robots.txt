@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /success.html
+
+Sitemap: https://marketmakeriq-site.masterhands624.workers.dev/sitemap.xml

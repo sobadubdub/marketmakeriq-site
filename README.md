@@ -1,18 +1,30 @@
 # IQLab · MarketMakerIQ site
 
-Static site: `index.html` (main page), `success.html` (after-payment page), `img/` (script screenshots).
-No build step. Hosted on **Cloudflare Pages**. Every push to `main` redeploys automatically.
+Static site, no build step:
 
-## One-time setup: Cloudflare Pages (about 5 minutes)
+| Path | What it is |
+| --- | --- |
+| `index.html` | The main page: content, styles, script and the settings block (`window.IQ_SITE`) |
+| `success.html` | The after-payment page (not indexed by search engines) |
+| `img/` | Chart previews as WebP; `img/tools/` holds new-release crops |
+| `fonts/` | Self-hosted Bricolage Grotesque and IBM Plex (no Google Fonts requests) |
+| `og.jpg`, `favicon.svg`, `apple-touch-icon.png` | Link preview image and icons |
+| `robots.txt`, `sitemap.xml` | Search engine files |
+| `_headers` | Cache and security headers |
+| `.assetsignore` | Keeps `README.md` and the Wrangler config off the public site |
 
-1. Create a free account at <https://dash.cloudflare.com/sign-up>.
-2. Go to **Workers & Pages → Create → Pages → Connect to Git**, and authorize GitHub.
-3. Choose this repository.
-4. Build settings: Framework preset **None**, build command **empty**, build output directory **`/`**.
-5. Choose **Save and Deploy**. The site goes live at `https://<project-name>.pages.dev`.
-   Name the project `marketmakeriq` (or `iqlab-mmiq` if that name is taken).
+Live at <https://marketmakeriq-site.masterhands624.workers.dev> (Cloudflare Workers, deployed from this repo).
+Every push to `main` redeploys automatically in about a minute.
 
-The real domain is added later under **Custom domains**, once the marketmakeriq.com transfer is done.
+## Hosting: Cloudflare
+
+The Cloudflare project `marketmakeriq-site` is connected to this repository.
+Build settings: build command **none**, deploy command **`npx wrangler deploy`**, root directory **`/`**.
+A push to `main` starts a build; the dashboard's **Deployments** list shows each one.
+If a build ever ran against an empty repository, open the newest deployment and choose **Retry**.
+
+The real domain is added under the project's **Settings → Domains & Routes → Custom domain**
+once marketmakeriq.com is active on Cloudflare (keep the Google Workspace MX, SPF, DKIM and DMARC records).
 
 ## Stripe setup
 
@@ -22,7 +34,8 @@ The real domain is added later under **Custom domains**, once the marketmakeriq.
 2. **Payment Links.** Create one Payment Link per price. On each one:
    - **Add custom field:** Text, label `TradingView username`, required.
    - **After payment:** choose *Don't show confirmation page → Redirect customers to your website*,
-     and enter `https://<your-site>.pages.dev/success.html`.
+     and enter `https://marketmakeriq-site.masterhands624.workers.dev/success.html`
+     (switch to `https://marketmakeriq.com/success.html` after the domain move).
    - Optional: limit the number of payments to match each cycle's seat count (33 or 13).
 3. **Customer portal.** Settings → Billing → **Customer portal**. Turn on *Cancel subscriptions*
    and *Update payment methods*, then select **Activate link** and copy the `billing.stripe.com/p/login/...` URL.
@@ -81,3 +94,32 @@ When a tool is published, delete its `IQ_LAB` entry and add it to `#iqdata` with
 4. Use compact labels so price stays readable.
 5. Use the same symbol across tools (BTC, ES or NQ).
 6. Capture the full chart. Cards are cropped to about 16:10 (720×425) and saved to `img/tools/<tool>.jpg` at 1440 px wide.
+
+## Library order
+
+The library opens on **Featured**: invite-only scripts first, most viewed first, then the free ones.
+It shows six cards with a **Show all** button; any filter or search shows every match.
+
+## Search engines and link previews
+
+`index.html` carries the title, description, canonical link, Open Graph and Twitter tags, and structured data
+(organization, website, and the three membership prices). `og.jpg` is the 1200×630 image used when the link is shared.
+
+**When marketmakeriq.com goes live**, replace `https://marketmakeriq-site.masterhands624.workers.dev/` with
+`https://marketmakeriq.com/` everywhere it appears in `index.html`, `robots.txt` and `sitemap.xml`, then push.
+Keep the Stripe redirects in step (see Stripe setup).
+
+## Analytics
+
+Cloudflare Web Analytics is built in and cookie-free, so no consent banner is needed.
+
+1. Cloudflare dashboard → **Analytics & Logs → Web Analytics → Add a site**, and enter the site's hostname.
+2. Copy the `token` value from the snippet Cloudflare shows.
+3. Paste it into `analytics: ''` in `window.IQ_SITE` and push.
+
+Sales conversion figures live in Stripe (Payment Links → each link's payments).
+
+## Newsletter
+
+`newsletter: ''` in `window.IQ_SITE` takes a provider's public form endpoint (Buttondown, ConvertKit, Beehiiv).
+While it is empty, the closing section asks visitors to follow on TradingView instead of showing an email form.
